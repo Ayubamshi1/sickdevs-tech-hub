@@ -1,0 +1,11 @@
+# Cloudflare Pages doesn't read .htaccess (that's Apache-only).
+# This file is Cloudflare's own rewrite mechanism.
+#
+# Your app is a client-side rendered SPA (TanStack Router), so every route
+# except real static files must fall back to index.html and let the router
+# take over. Without this, any deep link (e.g. /programs, /blog/some-post),
+# a hard refresh, or a browser back/forward that re-requests the page from
+# the network gets a raw 404 from Cloudflare instead of your site — which is
+# exactly why Google Search Console flagged indexing errors and why
+# navigation looked broken.
+/*  /index.html  200
